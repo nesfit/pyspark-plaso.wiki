@@ -43,3 +43,17 @@ After the build process, there should be the following files in `deployment/buil
 
 * `site-packages.zip` -- Python-based components
 * `pyspark-java-helpers.jar` and `timeline-analyzer-spark.jar` -- Java-base components
+
+## Deployment
+
+~~~
+cd ./deployment
+# run the PySpark Plaso infrastructure as Docker containers by docker-compose
+./040-run-docker-webapp.sh
+# reinitialise the PySpark Plaso Docker container with new build artefacts
+./050-redeploy-docker-webapp.sh
+~~~
+
+To deploy the PySpark Plaso, the script creates and runs an infrastructure of Docker containers as defined in `deployment/docker-compose/webapp.yml`. The PySpark Plaso application will be deployed into [Docker Spark Application](https://gitlab.com/rychly-edu/docker/docker-spark-app) container by copying the build artefacts into its `/app/lib` directory and the initialisation Python script `deployment/src/webapp_main.py` into the container's `/app` directory. See the docker-compose file.
+
+In the case of modification of the build artefacts (a re-build) the Docker Spark Application container can be reinitialised by the corresponding script.
